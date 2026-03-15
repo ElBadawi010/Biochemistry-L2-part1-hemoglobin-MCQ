@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - Hemoglobin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 800px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; margin: 20px 0;}
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; }
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1.1rem; line-height: 1.8; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>Comprehensive MCQ Bank (20 Questions) | Select Difficulty</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong style="color:var(--primary);">💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Hemoglobin Structure and Function - 20 MCQs"; 
+
+    const mcqQuestions = [
+        { 
+            question: "What are the two primary physiological substances transported by the hemoglobin molecule?", 
+            options: [
+                "Oxygen to the tissues and Glucose to the brain", 
+                "Oxygen to the tissues and Carbon Dioxide (with Protons) back to the lungs", 
+                "Carbon Dioxide to the tissues and Oxygen back to the lungs", 
+                "Iron to the bone marrow and Oxygen to the liver"
+            ], 
+            correct: 1, 
+            explanation: "ركز معايا يا دكتور، الهيموجلوبين (Hemoglobin) ده عامل زي عربية النقل في الدم. وظيفته الأساسية والمحورية هي إنه ياخد الأكسجين (Oxygen) من الرئتين ويوزعه على كل خلايا وأنسجة الجسم عشان تتنفس وتنتج طاقة. وهو راجع بقى مابيرجعش فاضي، بياخد معاه الفضلات اللي هي ثاني أكسيد الكربون (Carbon Dioxide) وأيونات الهيدروجين (Protons) عشان يرجعهم للرئتين ونطردهم بره الجسم عن طريق الزفير. إياك تنسى الدورة دي أبداً!",
+            difficulty: "easy"
+        },
+        { 
+            question: "In order for the Heme group to properly bind and transport oxygen, the central iron atom MUST exist in which specific oxidation state?", 
+            options: [
+                "Ferric state (Fe3+)", 
+                "Ferrous state (Fe2+)", 
+                "Elemental state (Fe0)", 
+                "Cupric state (Cu2+)"
+            ], 
+            correct: 1, 
+            explanation: "دي معلومة بديهية بس بتوقع ناس كتير في الامتحان! ذرة الحديد المركزية اللي جوه حلقة البورفيرين (Porphyrin ring) بتاعة الـ Heme لازم وتكون حصرياً في حالة الـ Ferrous (Fe2+) عشان تقدر تمسك في جزيء الأكسجين. لو الحديد ده حصله أكسدة وتحول لحالة الـ Ferric (Fe3+)، الهيموجلوبين بيتشل تماماً ومبيقدرش يشيل أكسجين، وساعتها بنسميه Methemoglobin ودي حالة مرضية خطيرة.",
+            difficulty: "easy"
+        },
+        { 
+            question: "The central iron atom in a functional Heme group coordinates a total of six bonds. What do the 5th and 6th bonds specifically attach to?", 
+            options: [
+                "The 5th bond attaches to an oxygen molecule, and the 6th to carbon dioxide.", 
+                "The 5th bond attaches to a Histidine residue of the globin chain, and the 6th to an oxygen molecule.", 
+                "The 5th bond attaches to the Porphyrin nitrogen, and the 6th to a Valine residue.", 
+                "Both the 5th and 6th bonds attach directly to the Porphyrin ring."
+            ], 
+            correct: 1, 
+            explanation: "تعالى نفصص الـ 6 روابط (Coordination bonds) بتوع ذرة الحديد (Fe2+) بالتفصيل الممل: أول 4 روابط بيمسكوا في ذرات النيتروجين بتاعة حلقة البورفيرين نفسها عشان يثبتوا الحديد في النص. الرابطة رقم 5 بتنزل لتحت تمسك في حمض أميني اسمه هيستيدين (Histidine residue) وده اللي بيربط الـ Heme بسلسلة الجلوبين البروتينية. أما الرابطة رقم 6 والأخيرة، فدي الفاضية اللي بتستقبل ضيف الشرف بتاعنا اللي هو جزيء الأكسجين (Oxygen molecule).",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following accurately describes the quaternary structure of Hemoglobin compared to Myoglobin?", 
+            options: [
+                "Hemoglobin is a monomer, while Myoglobin is a tetramer.", 
+                "Both Hemoglobin and Myoglobin are tetramers composed of four polypeptide chains.", 
+                "Hemoglobin is a tetramer (four chains), while Myoglobin is a monomer (single chain).", 
+                "Hemoglobin lacks a quaternary structure, while Myoglobin has one."
+            ], 
+            correct: 2, 
+            explanation: "الفرق الجوهري في التركيب (Structure) بين الاتنين: الهيموجلوبين (Hemoglobin) ده بروتين معقد وكبير، بيتكون من 4 سلاسل ببتيدية (يعني Tetramer) وبالتالي عنده Quaternary structure، وكل سلسلة شايلة جزيء Heme، يعني بيقدر يشيل 4 جزيئات أكسجين في المرة الواحدة. على العكس تماماً، المايوجلوبين (Myoglobin) ده بروتين بسيط بيتكون من سلسلة واحدة بس (يعني Monomer)، وبالتالي آخره Tertiary structure، وبيقدر يشيل جزيء أكسجين واحد بس لتخزينه في العضلات.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Regarding Oxygen Binding Affinity, how does Hemoglobin contrast with Myoglobin?", 
+            options: [
+                "Hemoglobin has a higher affinity for oxygen, allowing it to store oxygen in muscles.", 
+                "Hemoglobin has a lower affinity for oxygen, allowing it to release oxygen efficiently to the tissues.", 
+                "They both have identical affinities for oxygen.", 
+                "Myoglobin has a lower affinity for oxygen and acts as the primary transporter in the bloodstream."
+            ], 
+            correct: 1, 
+            explanation: "الفكرة هنا في الوظيفة! الهيموجلوبين وظيفته إنه 'ينقل' الأكسجين ويسيبه للأنسجة، فعشان يقدر يسيبه بسهولة لازم تكون قابليته أو تمسكه بالأكسجين أقل شوية (Lower affinity). أما المايوجلوبين وظيفته 'تخزين' الأكسجين جوه العضلة لوقت الطوارئ والمجهود العنيف، فعشان يخزنه لازم يكون ماسك فيه بأسنانة وعنده قابلية وشراهة عالية جداً للأكسجين (Higher affinity) ومبيسيبوش غير لما مستوى الأكسجين في العضلة يقع خالص.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Normal Adult Hemoglobin (HbA) constitutes about 97% of total adult hemoglobin. What is its exact globin chain composition?", 
+            options: [
+                "Two alpha and two gamma chains (α2γ2)", 
+                "Two alpha and two delta chains (α2δ2)", 
+                "Four beta chains (β4)", 
+                "Two alpha and two beta chains (α2β2)"
+            ], 
+            correct: 3, 
+            explanation: "الهيموجلوبين الأساسي اللي ماشي في دمنا كلنا كأشخاص بالغين طبيعيين اسمه (HbA)، وده بيمثل حوالي 97% من إجمالي الهيموجلوبين. تركيبته الثابتة عبارة عن 4 سلاسل: سلسلتين من نوع ألفا، وسلسلتين من نوع بيتا (α2β2). أي لخبطة في التركيبة دي بتدخلنا في أمراض وأنيميا على طول.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Minor Adult Hemoglobin (HbA2) makes up roughly 2-3% of adult hemoglobin. Which globin chains does it contain?", 
+            options: [
+                "Two alpha and two beta chains (α2β2)", 
+                "Two alpha and two delta chains (α2δ2)", 
+                "Two alpha and two gamma chains (α2γ2)", 
+                "Two beta and two delta chains (β2δ2)"
+            ], 
+            correct: 1, 
+            explanation: "زي ما عندنا الهيموجلوبين الأساسي (HbA)، عندنا نوع فرعي أو ثانوي موجود بنسبة صغيرة جداً (حوالي 2 لـ 3%) في دمنا اسمه (HbA2). النوع ده بيختلف عن الأساسي في إنه بيتكون من سلسلتين ألفا وسلسلتين دلتا (α2δ2). بنحتاج نقيسه في المعمل لما نكون شاكين إن المريض عنده أنيميا البحر المتوسط (Thalassemia).",
+            difficulty: "medium"
+        },
+        { 
+            question: "Fetal Hemoglobin (HbF) is the primary oxygen transport protein during fetal life. What is its structural composition, and why is it crucial for the fetus?", 
+            options: [
+                "α2β2; it prevents the fetus from absorbing toxins.", 
+                "α2δ2; it stores iron efficiently in the fetal liver.", 
+                "α2γ2; it has a higher affinity for oxygen, enabling it to extract oxygen from the mother's blood.", 
+                "α2γ2; it has a lower affinity for oxygen, making it easier to release to fetal tissues."
+            ], 
+            correct: 2, 
+            explanation: "الهيموجلوبين الجنيني (HbF) تركيبه مختلف ومميز جداً، بيتكون من سلسلتين ألفا وسلسلتين جاما (α2γ2). الميزة الجبارة في التركيبة دي إن قابليتها للأكسجين أعلى من الهيموجلوبين بتاع الأم. فبالتالي لما دم الأم يعدي في المشيمة (Placenta)، الهيموجلوبين الجنيني بيقدر 'يشد' ويستخلص الأكسجين من دم الأم بكفاءة عالية جداً عشان الجنين يقدر يعيش وينمو جوه الرحم.",
+            difficulty: "hard"
+        },
+        { 
+            question: "At the molecular level, what exact amino acid substitution causes the formation of Sickle Cell Hemoglobin (HbS)?", 
+            options: [
+                "Glutamic acid is replaced by Valine at the 6th position of the Beta-globin chain.", 
+                "Valine is replaced by Glutamic acid at the 6th position of the Beta-globin chain.", 
+                "Glutamic acid is replaced by Valine at the 6th position of the Alpha-globin chain.", 
+                "Histidine is replaced by Tyrosine at the 5th position of the Beta-globin chain."
+            ], 
+            correct: 0, 
+            explanation: "طفرة الأنيميا المنجلية (Sickle Cell Disease) دي من أشهر الأسئلة اللي بتيجي في امتحانات البورد والمعادلات. المشكلة كلها بتحصل بسبب تغيير (Mutation) في حمض أميني واحد بس! في الموضع رقم 6 على السلسلة بيتا (Beta-globin chain)، بيتشال حمض الجلوتاميك (Glutamic acid) الطبيعي، ويتحط مكانه حمض الفالين (Valine) الغلط. التغيير البسيط ده بيقلب خصائص الهيموجلوبين تماماً.",
+            difficulty: "hard"
+        },
+        { 
+            question: "Under what specific physiological condition do the abnormal HbS molecules in a Sickle Cell patient polymerize and cause the red blood cell to sickle?", 
+            options: [
+                "High blood pH (Alkalosis)", 
+                "High oxygen tension (Hyperoxia)", 
+                "Low oxygen tension (Hypoxia)", 
+                "Extreme cold temperatures"
+            ], 
+            correct: 2, 
+            explanation: "الهيموجلوبين المنجلي (HbS) مبيعملش مشكلة طول ما هو ماسك في الأكسجين (Oxygenated). الكارثة كلها بتحصل لما الأكسجين يقل في الدم أو الأنسجة (Hypoxia) زي وقت المجهود العنيف أو المرتفعات. ساعتها الهيموجلوبين المنجلي بيفقد الأكسجين، وبسبب وجود حمض الفالين الكاره للماء، الجزيئات بتبدأ تمسك في بعضها وتتبلور (Polymerization) وتعمل ألياف صلبة بتعوج شكل كرات الدم الحمراء وتخليها عاملة زي المنجل (Sickle shape)، فبتسد الشعيرات الدموية وتتكسر.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Why is Carbon Monoxide (CO) extraordinarily toxic to the human body compared to physiological oxygen?", 
+            options: [
+                "It destroys the red blood cell membrane instantaneously.", 
+                "It converts all hemoglobin directly into bilirubin.", 
+                "It binds to the Fe2+ of hemoglobin with an affinity 210 times greater than oxygen.", 
+                "It irreversibly replaces the central iron atom with carbon."
+            ], 
+            correct: 2, 
+            explanation: "غاز أول أكسيد الكربون (CO) ده قاتل صامت. خطورته مش بس إنه بينافس الأكسجين على نفس المكان في ذرة الحديد (Fe2+)، خطورته الحقيقية إن الهيموجلوبين بيحبه وبيمسك فيه بشراهة مرعبة أكبر من الأكسجين بـ 210 مرة! يعني لو فيه شوية CO صغيرين جداً في الهوا، الهيموجلوبين هيسيب الأكسجين خالص ويمسك في الـ CO ويعمل مركب ثابت جداً اسمه (Carboxyhemoglobin)، والمريض يتخنق ويموت والأكسجين حواليه.",
+            difficulty: "hard"
+        },
+        { 
+            question: "A patient rescued from a confined space fire presents with profound anoxemia but has surprisingly healthy-looking, cherry-red skin and lips. What is the most likely diagnosis?", 
+            options: [
+                "Methemoglobinemia", 
+                "Sickle Cell Crisis", 
+                "Carboxyhemoglobin toxicity (Carbon Monoxide poisoning)", 
+                "Sulfhemoglobinemia"
+            ], 
+            correct: 2, 
+            explanation: "السيناريو الكلينيكي ده كلاسيكي وعلامة مميزة جداً (Pathognomonic). لما المريض يتخنق بغاز أول أكسيد الكربون (CO) اللي طالع من الحريق، بيتكون مركب الـ Carboxyhemoglobin في دمه. المركب ده لونه أحمر زاهي جداً (Cherry-red). فالمريض بيكون بيموت من الاختناق ونقص الأكسجين في أنسجته (Anoxemia)، بس من بره شكله مورد وشفايفه حمرا بلون الكريز، وده فخ تشخيصي لازم الدكتور يكون واخد باله منه.",
+            difficulty: "hard"
+        },
+        { 
+            question: "What is the biochemical basis for the formation of Hemoglobin A1c (Glycated Hemoglobin) in the bloodstream?", 
+            options: [
+                "Enzymatic addition of fructose to the alpha chains.", 
+                "Spontaneous, non-enzymatic reaction of glucose with the free amino groups of hemoglobin.", 
+                "Oxidation of the Heme iron induced by excess blood sugar.", 
+                "Polymerization of hemoglobin molecules in the presence of insulin."
+            ], 
+            correct: 1, 
+            explanation: "تكوين السكر التراكمي (HbA1c) بيحصل بطريقة كيميائية بحتة ومباشرة بدون تدخل أي إنزيمات (Non-enzymatic). الجلوكوز الزيادة اللي عايم في الدم بيخبط في كرات الدم الحمراء، وبيتفاعل تلقائياً مع المجموعات الأمينية الحرة (Free amino groups) اللي موجودة على بروتين الهيموجلوبين، ويعمل معاها رابطة تساهمية قوية (Covalent bond). كل ما السكر يعلى في الدم، كل ما نسبة البروتين اللي حصله Glycation دي تزيد.",
+            difficulty: "medium"
+        },
+        { 
+            question: "The measurement of HbA1c accurately reflects a patient's average glycemic control over the preceding 2 to 3 months. This specific timeframe is dictated by:", 
+            options: [
+                "The half-life of insulin in the blood.", 
+                "The metabolic rate of the liver.", 
+                "The lifespan of the average red blood cell (RBC), which is approximately 120 days.", 
+                "The turnover rate of hemoglobin molecules within the bone marrow."
+            ], 
+            correct: 2, 
+            explanation: "ليه دكتور الباطنة بيطلب تحليل السكر التراكمي (HbA1c) كل 3 شهور؟ لأن التحليل ده بيعتمد على عمر كرات الدم الحمراء (RBCs) اللي بتشيل الهيموجلوبين. كرات الدم دي بتعيش في المتوسط حوالي 120 يوم (يعني 3 لـ 4 شهور) قبل ما تعجز وتتكسر. فبالتالي، نسبة السكر اللي لازقة فيها بتدينا سجل تاريخي دقيق لمتوسط السكر في الدم طوال فترة حياة الخلية دي، ومفيش مريض يقدر يغشنا فيه بصيام يومين قبل التحليل!",
+            difficulty: "easy"
+        },
+        { 
+            question: "Methemoglobin is an abnormal hemoglobin derivative that cannot transport oxygen. What structural alteration defines Methemoglobin?", 
+            options: [
+                "Replacement of the Heme group by a sulfur atom.", 
+                "Oxidation of the physiological Ferrous (Fe2+) iron to the Ferric (Fe3+) state.", 
+                "Loss of both beta-globin chains.", 
+                "Binding of Carbon Monoxide instead of Oxygen."
+            ], 
+            correct: 1, 
+            explanation: "الميثيموجلوبين (Methemoglobin) ده باختصار هو هيموجلوبين 'مُصدّي'. ذرة الحديد اللي فيه المفروض تكون Ferrous (Fe2+) عشان تشيل أكسجين، بس لسبب ما (زي التعرض لبعض الكيماويات أو أدوية معينة) حصلها أكسدة (Oxidation) وتحولت لـ Ferric (Fe3+) أو Ferriheme. في الحالة دي الهيموجلوبين فقد وظيفته تماماً ومبقاش قادر يمسك في الأكسجين خالص.",
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient arrives at the ER complaining of shortness of breath. You draw blood and notice it has a distinct dark brown or 'chocolate' color. Which condition is most likely?", 
+            options: [
+                "Carbon Monoxide Poisoning", 
+                "Severe Iron Deficiency Anemia", 
+                "Methemoglobinemia", 
+                "Sickle Cell Trait"
+            ], 
+            correct: 2, 
+            explanation: "اللون الشوكولاتة للدم ده علامة مسجلة لحالة الميثيموجلوبينيميا (Methemoglobinemia). الحديد لما بيتأكسد لـ (Fe3+) بيغير لون الهيموجلوبين من الأحمر للون البني الغامق (Dark brown أو Chocolate color). المريض ده كمان بيظهر عليه علامات ازرقاق غريبة بتميل للون البني (Brownish cyanosis) نتيجة نقص الأكسجين في الأنسجة.",
+            difficulty: "hard"
+        },
+        { 
+            question: "Sulfhemoglobin is a highly dangerous, abnormal pigment. Which of the following is TRUE regarding its formation and duration?", 
+            options: [
+                "It is a normal physiological byproduct and is cleared by the kidneys within hours.", 
+                "It is formed by irreversible oxidation involving sulfur, and affected RBCs remain dysfunctional for their entire lifespan.", 
+                "It can be easily reversed by administering high doses of Vitamin C.", 
+                "It primarily affects the alpha-globin chains and causes them to detach."
+            ], 
+            correct: 1, 
+            explanation: "السلفهيموجلوبين (Sulfhemoglobin) ده كارثة، ليه؟ لأن التفاعل الكيميائي اللي عمله تفاعل غير قابل للانعكاس نهائياً (Absolutely irreversible). ذرة كبريت دخلت بوظت حلقة البورفيرين مع أكسدة الحديد. الخلية اللي اتصابت وبقت سلفهيموجلوبين (ولونها بقى أخضر) مش هترجع تشتغل تاني أبداً ومفيش علاج يرجعها، وهتفضل عاجزة عن نقل الأكسجين لحد ما الخلية تموت وتتكسر في نهاية عمرها.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following classes of drugs are classically known to induce the pathological formation of Sulfhemoglobin?", 
+            options: [
+                "Penicillin antibiotics and Ibuprofen", 
+                "Sulfonamides, Nitrites, and Phenacetin", 
+                "Beta-blockers and Calcium channel blockers", 
+                "Statins and Oral Hypoglycemics"
+            ], 
+            correct: 1, 
+            explanation: "مهم جداً كدكتور تكون عارف الأدوية اللي ممكن تعمل المصيبة دي عشان تاخد بالك من الجرعات. الأدوية اللي فيها مركبات السلفا زي المضادات الحيوية (Sulfonamides)، وأدوية الذبحة الصدرية اللي بتحتوي على النيتريت (Nitrites)، والمسكنات القديمة زي الـ (Phenacetin). الأدوية دي ممكن تعمل تأكسد وتدخل ذرة الكبريت في الهيموجلوبين وتعملنا الـ Sulfhemoglobin.",
+            difficulty: "hard"
+        },
+        { 
+            question: "During the physiological catabolism of senescent red blood cells by macrophages, the porphyrin ring of the Heme group is cleaved to initially produce which green-colored pigment?", 
+            options: [
+                "Bilirubin", 
+                "Stercobilin", 
+                "Urobilin", 
+                "Biliverdin"
+            ], 
+            correct: 3, 
+            explanation: "دورة تكسير الهيموجلوبين (Catabolism) بتبدأ لما الخلية تعجز والماكروفاج تاكلها. الهيموجلوبين بيتفصل لـ Globin (بيتحول لأحماض أمينية) و Heme. الـ Heme ده بقى الحلقة بتاعته بتتكسر إنزيمياً، ويطلع منها الحديد عشان نعيد استخدامه، ويتبقى مركب لونه أخضر اسمه (Biliverdin). الـ Biliverdin ده هو أول صبغة بتنتج، وبعدين بيحصله اختزال سريع ويتحول للـ Bilirubin اللي لونه أصفر.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Following the complex pathway of heme degradation, the final products are excreted from the human body. Which compounds are responsible for the normal color of feces and urine, respectively?", 
+            options: [
+                "Biliverdin in feces, Bilirubin in urine", 
+                "Stercobilin in feces (brown), Urobilin in urine (yellow)", 
+                "Urobilinogen in feces, Stercobilin in urine", 
+                "Hematin in feces, Porphyrin in urine"
+            ], 
+            correct: 1, 
+            explanation: "رحلة النهاية للـ Heme: بعد ما الـ Bilirubin يروح الكبد وينزل في العصارة الصفراوية للأمعاء، البكتيريا اللي في الأمعاء بتحوله لـ Urobilinogen. الجزء الأكبر منه بيكمل في الأمعاء ويخرج في البراز على هيئة (Stercobilin) وده اللي بيدي البراز لونه البني الطبيعي. وجزء صغير بيمتصه الدم تاني ويروح للكلى ويخرج في البول على هيئة (Urobilin) وده اللي بيدي البول لونه الأصفر المميز. سبحان الخالق في هذه الدورة الدقيقة!",
+            difficulty: "hard"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 45; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty;
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
